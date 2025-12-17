@@ -1,15 +1,17 @@
-interface ICard {
-  id: number,
-  paragraph: string,
-  details: string
-}
+import { Box, Input, Center } from '@chakra-ui/react'
+import { Header } from './Header'
+import { CustomButton } from './CustomButton'
+import { login } from '../services/login'
 
-export const Card = ({ id, paragraph, details }: ICard) => {
-  return(
-    <div>
-      <h1>Card {id}</h1>
-      <p>{paragraph}</p>
-      <p>{details}</p>
-    </div>
+export const Card = () => {
+  return (
+    <Box backgroundColor="#FFFFFF" borderRadius="25px" padding="15px">
+      <Header />
+      <Input placeholder="email" marginTop="10px" />
+      <Input placeholder="password" marginTop="10px" />
+      <Center>
+        <CustomButton onClick={login} label="Entrar" />
+      </Center>
+    </Box>
   )
 }
